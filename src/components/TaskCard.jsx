@@ -1,4 +1,5 @@
 import { useDraggable } from '@dnd-kit/core'
+import { useStore } from '../store/useStore'
 
 const priorityColors = {
   Low: 'bg-green-100 text-green-700',
@@ -8,6 +9,7 @@ const priorityColors = {
 
 export default function TaskCard({ task, onDelete }) {
   const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: task.id })
+  const { members, assignTask } = useStore()
 
   const style = transform
     ? { transform: `translate(${transform.x}px, ${transform.y}px)` }
@@ -40,6 +42,20 @@ export default function TaskCard({ task, onDelete }) {
           Delete
         </button>
       </div>
+
+      <select
+        aria-label={`Assignee for ${task.title}`}
+        value={task.assigneeId ?? ''}
+        onChange={(e) => assignTask(task.id, e.target.value)}
+        className="mt-2 w-full rounded border border-slate-300 bg-white p-1 text-xs dark:border-slate-700 dark:bg-slate-900"
+      >
+        <option value="">Unassigned</option>
+        {members.map((member) => (
+          <option key={member.id} value={member.id}>
+            {member.name}
+          </option>
+        ))}
+      </select>
     </article>
   )
 }

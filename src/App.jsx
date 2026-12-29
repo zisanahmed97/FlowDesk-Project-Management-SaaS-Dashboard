@@ -1,11 +1,14 @@
 import { BrowserRouter, Route, Routes } from 'react-router'
 import Layout, { pages } from './Layout'
 import Board from './pages/Board'
+import MyTasks from './pages/MyTasks'
 import Projects from './pages/Projects'
-
+import Team from './pages/Team'
 const screens = {
+  '/my-tasks': <MyTasks />,
   '/projects': <Projects />,
   '/board': <Board />,
+  '/team': <Team />,
 }
 
 export default function App() {

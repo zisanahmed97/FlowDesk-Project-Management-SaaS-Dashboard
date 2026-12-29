@@ -1,12 +1,13 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { initialProjects, initialTasks } from '../data/mockData'
+import { initialMembers, initialProjects, initialTasks } from '../data/mockData'
 
 export const useStore = create(
   persist(
     (set) => ({
       projects: initialProjects,
       tasks: initialTasks,
+      members: initialMembers,
 
       addProject: (name, description) =>
         set((state) => ({
@@ -29,9 +30,27 @@ export const useStore = create(
           tasks: state.tasks.map((task) => (task.id === id ? { ...task, status } : task)),
         })),
 
+      assignTask: (id, assigneeId) =>
+        set((state) => ({
+          tasks: state.tasks.map((task) => (task.id === id ? { ...task, assigneeId } : task)),
+        })),
+
       deleteTask: (id) =>
         set((state) => ({
           tasks: state.tasks.filter((task) => task.id !== id),
+        })),
+
+      addMember: (name, role) =>
+        set((state) => ({
+          members: [...state.members, { id: crypto.randomUUID(), name, role }],
+        })),
+
+      removeMember: (id) =>
+        set((state) => ({
+          members: state.members.filter((member) => member.id !== id),
+          tasks: state.tasks.map((task) =>
+            task.assigneeId === id ? { ...task, assigneeId: '' } : task,
+          ),
         })),
     }),
     { name: 'flowdesk-data' },
