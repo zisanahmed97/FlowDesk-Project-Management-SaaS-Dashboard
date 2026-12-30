@@ -5,9 +5,10 @@ import MyTasks from './pages/MyTasks'
 import Projects from './pages/Projects'
 import Team from './pages/Team'
 import CalendarPage from './pages/CalendarPage'
-import Analytics from './pages/Analytics'
 import Overview from './pages/Overview'
-
+import Settings from './pages/Settings'
+import { lazy, Suspense } from 'react'
+ const Analytics = lazy(() => import('./pages/Analytics'))
 const screens = {
   '/my-tasks': <MyTasks />,
   '/projects': <Projects />,
@@ -15,10 +16,15 @@ const screens = {
   '/team': <Team />,
   '/calendar': <CalendarPage />,
   '/': <Overview />,
-'/analytics': <Analytics />,
+'/analytics':  (
+  <Suspense fallback={<p>Loading...</p>}>
+    <Analytics />
+  </Suspense> ),
+'/settings': <Settings />,
 }
 
 export default function App() {
+
   return (
     <BrowserRouter>
       <Routes>

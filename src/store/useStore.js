@@ -68,6 +68,18 @@ export const useStore = create(
             task.assigneeId === id ? { ...task, assigneeId: '' } : task,
           ),
           activities: log(state, 'A member was removed'),
+                workspaceName: 'My Workspace',
+
+      setWorkspaceName: (workspaceName) => set({ workspaceName }),
+
+      resetData: () =>
+        set({
+          projects: initialProjects,
+          tasks: initialTasks,
+          members: initialMembers,
+          activities: [],
+          workspaceName: 'My Workspace',
+        }),
         })),
     }),
     { name: 'flowdesk-data' },
