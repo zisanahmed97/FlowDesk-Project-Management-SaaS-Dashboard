@@ -5,6 +5,8 @@ import MyTasks from './pages/MyTasks'
 import Projects from './pages/Projects'
 import Team from './pages/Team'
 import CalendarPage from './pages/CalendarPage'
+import Analytics from './pages/Analytics'
+import Overview from './pages/Overview'
 
 const screens = {
   '/my-tasks': <MyTasks />,
@@ -12,6 +14,8 @@ const screens = {
   '/board': <Board />,
   '/team': <Team />,
   '/calendar': <CalendarPage />,
+  '/': <Overview />,
+'/analytics': <Analytics />,
 }
 
 export default function App() {
