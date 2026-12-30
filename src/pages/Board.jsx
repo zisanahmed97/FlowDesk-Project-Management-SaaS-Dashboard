@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { DndContext } from '@dnd-kit/core'
 import Column from '../components/Column'
 import { useStore } from '../store/useStore'
+import AiSuggest from '../components/AiSuggest'
 
 const columns = [
   { id: 'todo', title: 'To Do' },
@@ -81,7 +82,7 @@ export default function Board() {
         />
         <button className="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white">Add Task</button>
       </form>
-
+         <AiSuggest key={projectId} projectId={projectId} />
       <DndContext onDragEnd={handleDragEnd}>
         <div className="grid gap-4 lg:grid-cols-3">
           {columns.map((column) => (

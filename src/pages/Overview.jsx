@@ -1,5 +1,7 @@
 import { format } from 'date-fns'
 import { useStore } from '../store/useStore'
+import ActivityTimeline from '../components/ActivityTimeline'
+
 
 export default function Overview() {
   const { projects, tasks } = useStore()
@@ -44,6 +46,7 @@ export default function Overview() {
           </li>
         ))}
       </ul>
+      <ActivityTimeline />
     </section>
   )
 }
